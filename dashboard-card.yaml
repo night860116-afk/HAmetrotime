@@ -1,0 +1,5 @@
+type: custom:yahoo-commute-card
+title: 🚃 Yahoo 通勤最快路線
+home_entity: input_text.home_station
+company_entity: input_text.company_station
+time_entity: sensor.yahoo_通勤最快時間

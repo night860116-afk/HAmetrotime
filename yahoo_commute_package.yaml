@@ -1,0 +1,31 @@
+# yahoo_commute_package.yaml
+# 放在 /config/packages/yahoo_commute_package.yaml
+# 並確認 configuration.yaml 有：
+# homeassistant:
+#   packages: !include_dir_named packages
+
+input_text:
+  home_station:
+    name: 家附近車站
+    initial: 蒲田
+
+  company_station:
+    name: 公司附近車站
+    initial: 品川
+
+rest:
+  - resource_template: >
+      https://transit.yahoo.co.jp/search/print?from={{ states('input_text.home_station') | urlencode }}&to={{ states('input_text.company_station') | urlencode }}&s=0&ws=2
+    scan_interval: 60
+    sensor:
+      - name: Yahoo 通勤最快時間
+        unique_id: yahoo_commute_fastest_time
+        icon: mdi:train
+        value_template: >
+          {% set html = value | regex_replace(find='\n', replace=' ') %}
+          {% set times = html | regex_findall('([0-9]+時間[0-9]+分|[0-9]+分)') %}
+          {% if times | count > 0 %}
+            {{ times[0] }}
+          {% else %}
+            unavailable
+          {% endif %}

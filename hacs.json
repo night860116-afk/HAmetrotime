@@ -1,0 +1,6 @@
+{
+  "name": "Yahoo Commute Card",
+  "render_readme": true,
+  "filename": "dist/yahoo-commute-card.js",
+  "homeassistant": "2024.1.0"
+}
